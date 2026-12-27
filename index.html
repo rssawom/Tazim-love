@@ -4,17 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Forever ❤️</title>
+<title>A Little Love Story ❤️</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 
 body{
- background:#160c15;
- color:#fff6fa;
- font-family:'Poppins',sans-serif;
+ margin:0;
+ background:#09070d;
+ color:white;
+ font-family:'DM Sans',sans-serif;
  min-height:100vh;
  overflow-x:hidden;
 }
@@ -23,867 +24,482 @@ body:before{
  content:"";
  position:fixed;
  inset:0;
- background:
- radial-gradient(circle at 20% 20%,#69213c55,transparent 40%),
- radial-gradient(circle at 80% 80%,#b52c5b33,transparent 40%);
+ background:radial-gradient(circle at 50% 20%,#38172d 0%,#130d19 45%,#09070d 100%);
  z-index:-1;
 }
 
-.container{
- width:100%;
- max-width:520px;
+.screen{
+ display:none;
  min-height:100vh;
- margin:auto;
- padding:25px 20px 35px;
- display:flex;
- flex-direction:column;
+ padding:35px 20px;
+ align-items:center;
  justify-content:center;
+ text-align:center;
+ flex-direction:column;
 }
 
-.screen{display:none;text-align:center;animation:fade .6s ease}
-.screen.active{display:block}
+.screen.active{display:flex}
 
-@keyframes fade{
- from{opacity:0;transform:translateY(18px)}
- to{opacity:1;transform:translateY(0)}
-}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:clamp(35px,8vw,58px);margin:15px 0}
+h2{font-size:30px}
 
-h1,h2{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:clamp(34px,9vw,48px);line-height:1.2;margin-bottom:18px}
-h2{font-size:30px;color:#ffc1d5;margin:15px 0}
-
-p{color:#d9bac8;line-height:1.8;font-size:14px;margin:12px 0}
-
-.gold{color:#d8ae75}
-
-.eyebrow{
- color:#d8ae75;
- letter-spacing:4px;
- font-size:10px;
- margin-bottom:20px;
+p{
+ color:#d8cbd5;
+ line-height:1.8;
+ max-width:450px;
 }
 
 .heart{
- font-size:75px;
- display:inline-block;
- color:#ff6b9d;
- animation:beat 1.3s infinite;
+ font-size:65px;
+ animation:pulse 1.5s infinite;
 }
 
-@keyframes beat{
- 50%{transform:scale(1.14)}
-}
-
-.btn{
- padding:14px 27px;
- border-radius:40px;
- margin:8px;
- background:linear-gradient(135deg,#ff8caf,#d83b72);
- color:white;
- font-size:13px;
- font-weight:600;
- cursor:pointer;
- border:0;
-}
-
-.outline{
- background:transparent;
- border:1px solid #d8ae75;
- color:#d8ae75;
+@keyframes pulse{
+ 50%{transform:scale(1.18)}
 }
 
 input{
- width:100%;
- padding:16px;
- margin:20px 0;
- background:#ffffff0b;
- border:1px solid #c77b9a66;
- border-radius:13px;
+ width:min(100%,330px);
+ padding:15px;
+ border:1px solid #75445f;
+ background:#1c1420;
  color:white;
- font-size:15px;
- text-align:center;
+ border-radius:12px;
+ font-size:16px;
+ margin:15px 0;
  outline:none;
 }
 
-input::placeholder{color:#a88b9a}
-
-.actions{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- margin:25px 0;
- min-height:55px;
+button{
+ padding:13px 25px;
+ margin:8px;
+ border:0;
+ border-radius:30px;
+ background:#d75c91;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ transition:.2s;
 }
 
-.no{
- background:#ffffff12;
- border:1px solid #ffffff30;
- color:#f7d9e5;
+button:hover{transform:scale(1.05)}
+.secondary{background:#382638;border:1px solid #88526d}
+
+.small{font-size:13px;color:#a99aa7}
+
+.card{
+ width:min(100%,480px);
+ padding:30px 20px;
+ border:1px solid #75445f66;
+ background:#ffffff09;
+ backdrop-filter:blur(15px);
+ border-radius:24px;
+ box-shadow:0 15px 50px #0005;
 }
 
 canvas{
- width:100%;
- height:180px;
- border:1px dashed #e78ba9;
+ width:min(100%,320px);
+ height:260px;
+ background:#1c1420;
+ border:1px solid #75445f;
  border-radius:15px;
- background:#ffffff09;
  touch-action:none;
- margin:20px 0;
 }
 
-.choice{
- display:block;
- width:100%;
- padding:16px;
- margin:12px 0;
- background:#ffffff0c;
- color:white;
- border:1px solid #ffffff25;
- border-radius:13px;
- text-align:left;
- font-size:14px;
- cursor:pointer;
-}
-
-.choice:hover{border-color:#ff6b9d}
-
-.letter{
- padding:25px;
- border:1px solid #d8ae7566;
- border-radius:18px;
- background:#ffffff0d;
- margin:25px 0;
- text-align:left;
-}
-
-.letter p{
- font-family:'Playfair Display',serif;
- font-size:17px;
- line-height:2;
- color:#ffe2ed;
-}
-
-.photo{
- width:100%;
- height:190px;
- border:1px dashed #d8ae75;
- border-radius:15px;
+.options{
  display:flex;
  justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.letter{
+ display:none;
+ background:#fff1f6;
+ color:#49243a;
+ padding:25px;
+ border-radius:15px;
+ line-height:2;
+ margin-top:20px;
+}
+
+.letter p{color:#49243a}
+
+#noArea{
+ position:relative;
+ display:inline-flex;
+ justify-content:center;
  align-items:center;
- background:#ffffff08;
- margin:15px 0;
+ width:150px;
+ height:65px;
+ overflow:visible;
+}
+
+#noBtn{
+ position:absolute;
+ white-space:nowrap;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+ z-index:5;
+}
+
+#musicBtn{
+ position:fixed;
+ right:15px;
+ bottom:15px;
+ z-index:10;
+ background:#8e416c;
+}
+
+#hearts{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
  overflow:hidden;
 }
 
-.photo img{width:100%;height:100%;object-fit:cover}
-
-.footer{
- text-align:center;
- color:#a88b9a;
- font-size:11px;
- letter-spacing:2px;
- margin-top:35px;
- line-height:2;
-}
-
-.floating{
- position:fixed;
+.floatHeart{
+ position:absolute;
  bottom:-30px;
- color:#ff83ac;
- pointer-events:none;
  animation:floatUp 7s linear forwards;
- z-index:5;
+ opacity:.5;
 }
 
 @keyframes floatUp{
  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 
-.hidden{display:none!important}
-
-#confetti{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:10;
+#photoPreview{
+ max-width:100%;
+ max-height:240px;
+ border-radius:15px;
+ margin-top:15px;
 }
 
+footer{
+ color:#a994a6;
+ font-size:12px;
+ margin-top:25px;
+}
 </style>
 </head>
 
 <body>
 
-<canvas id="confetti"></canvas>
+<div id="hearts"></div>
 
-<main class="container">
-
-<!-- WELCOME -->
-
-<section class="screen active" id="s1">
-
-<div class="eyebrow">A SPECIAL LITTLE SURPRISE</div>
-
-<div class="heart">♥</div>
-
-<h1>Someone has<br>a surprise for you.</h1>
-
-<p>
-A little journey, a few questions<br>
-and something special at the end.
-</p>
-
-<button class="btn" onclick="go(2)">
-OPEN YOUR SURPRISE ♥
-</button>
-
-</section>
-
-
-<!-- NAME -->
-
-<section class="screen" id="s2">
-
-<div class="eyebrow">LET'S GET TO KNOW YOU</div>
-
-<h1>First things first...</h1>
-
-<p>What should I call you?</p>
-
-<input id="name" placeholder="Your beautiful name..." maxlength="30">
-
-<button class="btn" onclick="begin()">Continue →</button>
-
-</section>
-
-
-<!-- DRAW HEART -->
-
-<section class="screen" id="s3">
-
-<div class="eyebrow">A LITTLE PIECE OF ART</div>
-
-<h1>Draw a Heart</h1>
-
-<p id="drawName">Draw a heart for me ❤️</p>
-
-<canvas id="drawing" width="900" height="360"></canvas>
-
-<p>Use your finger or mouse to draw.</p>
-
-<div class="actions">
-<button class="btn outline" onclick="clearDrawing()">Clear</button>
-<button class="btn" onclick="go(4)">Done ♥</button>
-</div>
-
-</section>
-
-
-<!-- QUESTION 1 -->
-
-<section class="screen" id="s4">
-
-<div class="eyebrow">QUESTION 01</div>
-
-<div class="heart">♥</div>
-
-<h1 id="q1">Do you accept me?</h1>
-
-<p>Be honest with your answer.</p>
-
-<div class="actions">
-<button class="btn" onclick="go(5)">Yes ❤️</button>
-<button class="btn no" id="no1">No</button>
-</div>
-
-</section>
-
-
-<!-- QUESTION 2 -->
-
-<section class="screen" id="s5">
-
-<div class="eyebrow">QUESTION 02</div>
-
-<div class="heart">💗</div>
-
-<h1 id="q2">Are you in love with me?</h1>
-
-<p>One little question from the heart.</p>
-
-<div class="actions">
-<button class="btn" onclick="go(6)">Yes ❤️</button>
-<button class="btn no" id="no2">No</button>
-</div>
-
-</section>
-
-
-<!-- QUESTION 3 -->
-
-<section class="screen" id="s6">
-
-<div class="eyebrow">QUESTION 03</div>
-
-<h1>Do you believe in forever?</h1>
-
-<p>Some feelings deserve patience and care.</p>
-
-<div class="actions">
-<button class="btn" onclick="go(7)">Yes ✨</button>
-<button class="btn no" id="no3">No</button>
-</div>
-
-</section>
-
-
-<!-- QUIZ -->
-
-<section class="screen" id="s7">
-
-<div class="eyebrow">A LITTLE LOVE QUIZ</div>
-
-<h1>What makes love special?</h1>
-
-<p>Choose the answer that feels right.</p>
-
-<button class="choice" onclick="quiz(this,'Respect, trust & understanding ❤️')">
-A. Respect, trust & understanding
-</button>
-
-<button class="choice" onclick="quiz(this,'Beautiful moments together ✨')">
-B. Beautiful moments together
-</button>
-
-<button class="choice" onclick="quiz(this,'All of these 💗')">
-C. All of these
-</button>
-
-<p id="quizResult" class="gold"></p>
-
-<button class="btn hidden" id="quizNext" onclick="go(8)">
-Continue →
-</button>
-
-</section>
-
-
-<!-- SPECIAL CHOICE -->
-
-<section class="screen" id="s8">
-
-<div class="eyebrow">ONE LAST LITTLE CHOICE</div>
-
-<h1>Pick your favourite...</h1>
-
-<p>What would you choose?</p>
-
-<button class="choice" onclick="special('A peaceful walk together 🌙')">
-🌙 A peaceful walk together
-</button>
-
-<button class="choice" onclick="special('A long conversation under the stars ✨')">
-✨ A conversation under the stars
-</button>
-
-<button class="choice" onclick="special('A lifetime of little memories ❤️')">
-❤️ A lifetime of little memories
-</button>
-
-<p id="specialResult" class="gold"></p>
-
-<button class="btn hidden" id="specialNext" onclick="go(9)">
-Next surprise →
-</button>
-
-</section>
-
-
-<!-- LETTER -->
-
-<section class="screen" id="s9">
-
-<div class="eyebrow">A LETTER FROM THE HEART</div>
-
-<div class="heart">💌</div>
-
-<h1>A Little Letter</h1>
-
-<button class="btn" id="openLetter" onclick="revealLetter()">
-Open your letter 💗
-</button>
-
-<div class="letter hidden" id="letter">
-
-<p>Dear <span id="letterName"></span>,</p>
-
-<p>
-I don't know how to put every feeling into words.
-But I want you to know that you are special.
-</p>
-
-<p>
-I hope we keep creating beautiful memories,
-understanding each other and making each day
-a little brighter.
-</p>
-
-<p>
-No matter what tomorrow brings,
-you deserve kindness, respect and happiness.
-</p>
-
-<p class="gold">With love,</p>
-<p>Tazim ❤️</p>
-
-</div>
-
-<button class="btn hidden" id="letterNext" onclick="go(10)">
-Continue →
-</button>
-
-</section>
-
-
-<!-- MEMORY -->
-
-<section class="screen" id="s10">
-
-<div class="eyebrow">LITTLE MEMORY CORNER</div>
-
-<h1>Beautiful Memories</h1>
-
-<p>A place for moments worth remembering.</p>
-
-<div class="photo">
-<img id="memoryImage" class="hidden" alt="Memory">
-<span id="photoText">Your favourite memory goes here 📷</span>
-</div>
-
-<label class="btn outline" for="photoUpload">
-Add a Memory +
-</label>
-
-<input type="file" id="photoUpload" accept="image/*" style="display:none">
-
-<p style="font-size:11px">Add a favourite photo from your device.</p>
-
-<button class="btn" onclick="go(11)">
-One more thing →
-</button>
-
-</section>
-
-
-<!-- FINAL -->
-
-<section class="screen" id="s11">
-
-<div class="eyebrow">THE LAST SURPRISE</div>
-
-<div class="heart">💖</div>
-
-<h1>For You, <span id="endName"></span></h1>
-
-<h2>You are my 1st love and I will never leave you.</h2>
-
-<p>
-Thank you for being a beautiful part of this little story.
-</p>
-
-<button class="btn" onclick="celebrate()">Make a Wish ✨</button>
-
-<p id="wish" class="gold"></p>
-
-<button class="btn outline" onclick="restart()">Replay Our Story ↻</button>
-
-</section>
-
-
-<!-- HONEST NO RESPONSE -->
-
-<section class="screen" id="s12">
-
-<div class="heart">💗</div>
-
-<h1>That's okay.</h1>
-
-<p>
-Your feelings matter. Thank you for being honest.
-Take care and keep smiling.
-</p>
-
-<button class="btn outline" onclick="restart()">Start Again</button>
-
-</section>
-
-
-<div class="footer">
-FROM TAZIM
-<br>
-<span class="gold">MADE WITH CARE BY SAWOM</span>
-</div>
-
-</main>
-
-
-<!-- OPTIONAL MUSIC -->
-<audio id="music" loop>
-<source src="music.mp3" type="audio/mpeg">
+<audio id="bgMusic" loop>
+ <source src="music.mp3" type="audio/mpeg">
 </audio>
 
+<button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<section class="screen active" id="s1">
+ <div class="card">
+  <div class="heart">❤️</div>
+  <p>A little surprise is waiting for you...</p>
+  <h1>A Little Love Story</h1>
+  <p>Some feelings deserve their own little universe.</p>
+  <button onclick="go(2)">Open My Heart ✨</button>
+ </div>
+ <footer>Made with love · By Sawom</footer>
+</section>
+
+<section class="screen" id="s2">
+ <div class="card">
+  <h1>Hey, you! 💗</h1>
+  <p>Before we begin, tell me your beautiful name.</p>
+  <input id="personName" placeholder="Enter your name...">
+  <br>
+  <button onclick="welcome()">Continue →</button>
+ </div>
+</section>
+
+<section class="screen" id="s3">
+ <div class="card">
+  <div class="heart">💌</div>
+  <h1 id="welcomeTitle">Hello!</h1>
+  <p>I made something special. But first, can you draw a heart for me?</p>
+  <canvas id="heartCanvas" width="320" height="260"></canvas>
+  <br>
+  <button class="secondary" onclick="clearCanvas()">Clear</button>
+  <button onclick="go(4)">Done ❤️</button>
+ </div>
+</section>
+
+<section class="screen" id="s4">
+ <div class="card">
+  <div class="heart">💖</div>
+  <h1>One little question...</h1>
+  <p>Do you believe some people enter our lives for a special reason?</p>
+  <div class="options">
+   <button onclick="go(5)">Yes ❤️</button>
+   <button class="secondary" onclick="go(5)">Maybe ✨</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="s5">
+ <div class="card">
+  <h1>Tell me honestly...</h1>
+  <p>Do you enjoy the little moments we share?</p>
+  <div class="options">
+   <button onclick="go(6)">Yes 💗</button>
+   <button class="secondary" onclick="go(6)">Of course!</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="s6">
+ <div class="card">
+  <div class="heart">💕</div>
+  <h1>One more thing...</h1>
+  <p>Would you like to create more beautiful memories together?</p>
+  <div class="options">
+   <button onclick="go(7)">Absolutely!</button>
+   <button class="secondary" onclick="go(7)">Let's see ✨</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="s7">
+ <div class="card">
+  <h1>A tiny love quiz 📝</h1>
+  <p>What's more special?</p>
+  <div class="options">
+   <button onclick="quiz('Little moments')">Little moments</button>
+   <button onclick="quiz('Long conversations')">Long conversations</button>
+   <button onclick="quiz('Being understood')">Being understood</button>
+  </div>
+  <p id="quizResult"></p>
+ </div>
+</section>
+
+<section class="screen" id="s8">
+ <div class="card">
+  <div class="heart">🌷</div>
+  <h1>A special choice</h1>
+  <p>Would you like to give this little story a chance?</p>
+
+  <div class="options">
+   <button onclick="go(9)">Yes, let's do it ❤️</button>
+
+   <div id="noArea">
+    <button class="secondary" id="noBtn" type="button">
+     No, not now
+    </button>
+   </div>
+  </div>
+
+  <p class="small">No pressure. Your feelings matter.</p>
+ </div>
+</section>
+
+<section class="screen" id="s9">
+ <div class="card">
+  <div class="heart">💌</div>
+  <h1>A letter for you</h1>
+  <p>There's something I've wanted to say...</p>
+  <button onclick="revealLetter()">Open your letter</button>
+  <div class="letter" id="letter">
+   <h2>Dear You,</h2>
+   <p>
+    I don't know how to explain every feeling,
+    but I know that you make ordinary moments
+    feel a little more special.
+
+    Thank you for being part of my story.
+    No matter what happens, I hope you always
+    find reasons to smile. ❤️
+   </p>
+   <p>With warm wishes,<br>Tazim</p>
+  </div>
+  <br>
+  <button onclick="go(10)">Continue →</button>
+ </div>
+</section>
+
+<section class="screen" id="s10">
+ <div class="card">
+  <h1>Our little memory corner 📸</h1>
+  <p>Choose a photo to preview here.</p>
+  <input type="file" accept="image/*" onchange="showPhoto(event)">
+  <img id="photoPreview" hidden>
+  <p class="small">This preview stays on this device only.</p>
+  <button onclick="go(11)">Continue ❤️</button>
+ </div>
+</section>
+
+<section class="screen" id="s11">
+ <div class="card">
+  <div class="heart">❤️</div>
+  <h1>My First Love</h1>
+  <p id="finalText">
+   You are my 1st love and I will never leave you.
+  </p>
+  <p>Some stories are worth keeping close.</p>
+  <h2>Forever a beautiful memory. ✨</h2>
+  <p>From Tazim</p>
+  <footer>Made with care by Sawom</footer>
+  <button onclick="restart()">Start Again ↻</button>
+ </div>
+</section>
+
+<section class="screen" id="s12">
+ <div class="card">
+  <h1>That's okay. 💗</h1>
+  <p>Your feelings matter, and you never have to say yes just to make someone happy.</p>
+  <p>Thank you for taking a moment to visit this little story.</p>
+  <button onclick="restart()">Back to beginning</button>
+ </div>
+</section>
 
 <script>
 
-// NAVIGATION
-
 function go(n){
-
-document.querySelectorAll('.screen')
-.forEach(s=>s.classList.remove('active'));
-
-document.getElementById('s'+n)
-.classList.add('active');
-
-window.scrollTo(0,0);
-
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo(0,0);
 }
 
-
-// NAME
-
-let visitor='';
-
-function begin(){
-
-let n=document.getElementById('name').value.trim();
-
-if(!n){
-alert('Please enter your name ❤️');
-return;
+function welcome(){
+ let name=document.getElementById('personName').value.trim();
+ if(!name){alert('Please enter your name ❤️');return;}
+ document.getElementById('welcomeTitle').innerText='Hello, '+name+'! 💗';
+ go(3);
 }
 
-visitor=n;
+function toggleMusic(){
+ const music=document.getElementById('bgMusic');
+ const btn=document.getElementById('musicBtn');
 
-document.getElementById('drawName').innerText=
-visitor+', draw a heart for me ❤️';
-
-document.getElementById('q1').innerText=
-visitor+', do you accept me?';
-
-document.getElementById('q2').innerText=
-visitor+', are you in love with me?';
-
-document.getElementById('letterName').innerText=visitor;
-document.getElementById('endName').innerText=visitor;
-
-go(3);
-
+ if(music.paused){
+  music.play().then(()=>{
+   btn.innerText='⏸ Pause Music';
+  }).catch(()=>{
+   alert('Please try again to play music.');
+  });
+ }else{
+  music.pause();
+  btn.innerText='🎵 Play Music';
+ }
 }
 
-
-// HEART DRAWING
-
-const canvas=document.getElementById('drawing');
+const canvas=document.getElementById('heartCanvas');
 const ctx=canvas.getContext('2d');
-
 let drawing=false;
 
 function position(e){
-
-let r=canvas.getBoundingClientRect();
-
-return{
-x:(e.clientX-r.left)*canvas.width/r.width,
-y:(e.clientY-r.top)*canvas.height/r.height
-};
-
+ const r=canvas.getBoundingClientRect();
+ return {
+  x:(e.clientX-r.left)*canvas.width/r.width,
+  y:(e.clientY-r.top)*canvas.height/r.height
+ };
 }
 
 canvas.addEventListener('pointerdown',e=>{
-
-drawing=true;
-canvas.setPointerCapture(e.pointerId);
-
-let p=position(e);
-ctx.beginPath();
-ctx.moveTo(p.x,p.y);
-
+ drawing=true;
+ const p=position(e);
+ ctx.beginPath();
+ ctx.moveTo(p.x,p.y);
+ canvas.setPointerCapture(e.pointerId);
 });
 
 canvas.addEventListener('pointermove',e=>{
-
-if(!drawing)return;
-
-let p=position(e);
-
-ctx.lineWidth=9;
-ctx.lineCap='round';
-ctx.strokeStyle='#ff76a4';
-
-ctx.lineTo(p.x,p.y);
-ctx.stroke();
-
+ if(!drawing)return;
+ const p=position(e);
+ ctx.lineWidth=4;
+ ctx.lineCap='round';
+ ctx.strokeStyle='#ff75ac';
+ ctx.lineTo(p.x,p.y);
+ ctx.stroke();
 });
 
-['pointerup','pointercancel','lostpointercapture']
-.forEach(event=>canvas.addEventListener(event,()=>drawing=false));
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
 
-function clearDrawing(){
-ctx.clearRect(0,0,canvas.width,canvas.height);
+function clearCanvas(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
 }
 
-
-// NO BUTTON
-
-function setupNo(id){
-
-let btn=document.getElementById(id);
-let count=0;
-
-function move(){
-
-count++;
-
-if(count>=4){
-btn.innerText='No (I mean it)';
-btn.style.transform='';
-return;
+function quiz(answer){
+ document.getElementById('quizResult').innerText=
+ 'Lovely choice: '+answer+' 💗';
+ setTimeout(()=>go(8),1200);
 }
-
-let x=(Math.random()-.5)*130;
-let y=(Math.random()-.5)*55;
-
-btn.style.transform=`translate(${x}px,${y}px)`;
-btn.innerText='No 😜';
-
-}
-
-btn.addEventListener('pointerenter',move);
-
-btn.addEventListener('click',e=>{
-
-e.preventDefault();
-
-if(count>=4){
-go(12);
-return;
-}
-
-move();
-
-});
-
-btn.addEventListener('touchstart',()=>{
-
-if(count<4)move();
-
-},{passive:true});
-
-}
-
-['no1','no2','no3'].forEach(setupNo);
-
-
-// QUIZ
-
-function quiz(button,answer){
-
-document.querySelectorAll('#s7 .choice')
-.forEach(b=>b.style.borderColor='');
-
-button.style.borderColor='#ff76a4';
-
-document.getElementById('quizResult').innerText=
-'Your choice: '+answer;
-
-document.getElementById('quizNext')
-.classList.remove('hidden');
-
-}
-
-
-// SPECIAL CHOICE
-
-function special(answer){
-
-document.getElementById('specialResult').innerText=
-'That sounds beautiful: '+answer;
-
-document.getElementById('specialNext')
-.classList.remove('hidden');
-
-}
-
-
-// LETTER
 
 function revealLetter(){
-
-document.getElementById('letter').classList.remove('hidden');
-
-document.getElementById('openLetter').classList.add('hidden');
-
-document.getElementById('letterNext').classList.remove('hidden');
-
+ document.getElementById('letter').style.display='block';
 }
 
-
-// PHOTO
-
-document.getElementById('photoUpload')
-.addEventListener('change',function(e){
-
-const file=e.target.files[0];
-
-if(!file)return;
-
-const reader=new FileReader();
-
-reader.onload=function(event){
-
-let img=document.getElementById('memoryImage');
-
-img.src=event.target.result;
-img.classList.remove('hidden');
-
-document.getElementById('photoText').classList.add('hidden');
-
-};
-
-reader.readAsDataURL(file);
-
-});
-
-
-// FLOATING HEARTS
-
-function floatingHeart(){
-
-let h=document.createElement('div');
-
-h.className='floating';
-
-h.innerText=['♥','♡','💗','✦'][Math.floor(Math.random()*4)];
-
-h.style.left=Math.random()*100+'vw';
-h.style.fontSize=(12+Math.random()*20)+'px';
-h.style.animationDuration=(5+Math.random()*5)+'s';
-
-document.body.appendChild(h);
-
-setTimeout(()=>h.remove(),10000);
-
+function showPhoto(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const img=document.getElementById('photoPreview');
+ img.src=URL.createObjectURL(file);
+ img.hidden=false;
 }
-
-setInterval(floatingHeart,800);
-
-
-// CONFETTI
-
-const conf=document.getElementById('confetti');
-const c=conf.getContext('2d');
-
-function celebrate(){
-
-conf.width=window.innerWidth;
-conf.height=window.innerHeight;
-
-let particles=[];
-
-for(let i=0;i<130;i++){
-
-particles.push({
-x:Math.random()*conf.width,
-y:-Math.random()*conf.height,
-v:2+Math.random()*5,
-size:3+Math.random()*5,
-color:['#ff76a4','#d8ae75','#fff','#e83c78']
-[Math.floor(Math.random()*4)]
-});
-
-}
-
-let frames=0;
-
-function animate(){
-
-c.clearRect(0,0,conf.width,conf.height);
-
-particles.forEach(p=>{
-
-c.fillStyle=p.color;
-c.fillRect(p.x,p.y,p.size,p.size);
-
-p.y+=p.v;
-p.x+=Math.sin(p.y/25);
-
-});
-
-frames++;
-
-if(frames<180)requestAnimationFrame(animate);
-else c.clearRect(0,0,conf.width,conf.height);
-
-}
-
-animate();
-
-document.getElementById('wish').innerText=
-'May your days always be filled with happiness. ❤️';
-
-}
-
-
-// RESTART
 
 function restart(){
+ clearCanvas();
+ document.getElementById('letter').style.display='none';
+ document.getElementById('photoPreview').hidden=true;
+ document.getElementById('personName').value='';
+ document.getElementById('quizResult').innerText='';
+ go(1);
+}
 
-document.getElementById('name').value='';
+/* NO BUTTON: NEVER SELECTABLE */
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
+const noBtn=document.getElementById('noBtn');
+const noArea=document.getElementById('noArea');
 
-document.getElementById('quizResult').innerText='';
-document.getElementById('specialResult').innerText='';
+function moveNo(e){
+ if(e)e.preventDefault();
 
-['quizNext','specialNext','letterNext']
-.forEach(id=>document.getElementById(id).classList.add('hidden'));
+ const maxX=130;
+ const maxY=95;
 
-document.getElementById('letter').classList.add('hidden');
-document.getElementById('openLetter').classList.remove('hidden');
+ const x=(Math.random()*2-1)*maxX;
+ const y=(Math.random()*2-1)*maxY;
 
-['no1','no2','no3'].forEach(id=>{
+ noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
 
-let b=document.getElementById(id);
+noBtn.addEventListener('pointerenter',moveNo);
+noBtn.addEventListener('pointerdown',moveNo);
+noBtn.addEventListener('touchstart',moveNo,{passive:false});
 
-b.style.transform='';
-b.innerText='No';
-
+noBtn.addEventListener('click',function(e){
+ e.preventDefault();
+ e.stopPropagation();
+ moveNo(e);
 });
 
-document.getElementById('wish').innerText='';
+noBtn.addEventListener('contextmenu',function(e){
+ e.preventDefault();
+ moveNo(e);
+});
 
-go(1);
+noArea.addEventListener('pointerenter',moveNo);
+noArea.addEventListener('touchstart',moveNo,{passive:false});
 
-}
+/* FLOATING HEARTS */
 
-
-// MUSIC FUNCTION
-
-function toggleMusic(){
-
-let m=document.getElementById('music');
-
-if(m.paused){
-m.play().catch(()=>alert('Add a valid music.mp3 file first.'));
-}else{
-m.pause();
-}
-
-}
+setInterval(()=>{
+ const h=document.createElement('span');
+ h.className='floatHeart';
+ h.innerText=['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(14+Math.random()*20)+'px';
+ document.getElementById('hearts').appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},650);
 
 </script>
-
 </body>
 </html>
