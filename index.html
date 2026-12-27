@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe0ec, #ffb6cf);
+    font-family: Georgia, serif;
+    color: #702b48;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255,255,255,0.9);
+    padding: 30px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px #c52c6430;
+}
+
+h1 {
+    color: #e52f70;
+    margin: 15px 0;
+    font-size: 30px;
+}
+
+p {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.heart {
+    font-size: 75px;
+    color: #ff4385;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.15); }
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ff9cbe;
+    border-radius: 12px;
+    margin: 15px 0;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 7px;
+}
+
+.yes {
+    background: #ed4280;
+    color: white;
+}
+
+.no {
+    background: #f5dce6;
+    color: #914763;
+    position: relative;
+}
+
+canvas {
+    width: 100%;
+    height: 190px;
+    border: 2px dashed #f28db2;
+    border-radius: 15px;
+    background: #fff8fb;
+    touch-action: none;
+    margin: 15px 0;
+}
+
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 60px;
+    flex-wrap: wrap;
+}
+
+#finalText {
+    font-size: 28px;
+    color: #e52f70;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #b17891;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- STEP 1 -->
+    <section class="step active" id="step1">
+
+        <div class="heart">♥</div>
+
+        <h1>A Little Surprise</h1>
+
+        <p>Before we begin, what should I call you?</p>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter your name..."
+            maxlength="30"
+        >
+
+        <button class="yes" onclick="start()">
+            Let's Begin →
+        </button>
+
+    </section>
+
+
+    <!-- STEP 2 -->
+    <section class="step" id="step2">
+
+        <h1>Draw a Heart ❤️</h1>
+
+        <p id="drawText">Draw a heart for me!</p>
+
+        <canvas id="canvas" width="900" height="380"></canvas>
+
+        <p>Use your finger or mouse to draw.</p>
+
+        <div class="actions">
+            <button onclick="clearCanvas()">
+                Clear
+            </button>
+
+            <button class="yes" onclick="nextStep(3)">
+                Done ♥
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- STEP 3 -->
+    <section class="step" id="step3">
+
+        <div class="heart">♥</div>
+
+        <h1 id="question1">Do you accept me?</h1>
+
+        <p>Choose your answer...</p>
+
+        <div class="actions">
+
+            <button class="yes" onclick="nextStep(4)">
+                Yes ❤️
+            </button>
+
+            <button class="no" id="no1">
+                No
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 4 -->
+    <section class="step" id="step4">
+
+        <div class="heart">💗</div>
+
+        <h1 id="question2">Are you in love with me?</h1>
+
+        <p>One more little question...</p>
+
+        <div class="actions">
+
+            <button class="yes" onclick="nextStep(5)">
+                Yes ❤️
+            </button>
+
+            <button class="no" id="no2">
+                No
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 5 -->
+    <section class="step" id="step5">
+
+        <div class="heart">💖</div>
+
+        <p>A special message for you,</p>
+
+        <h1 id="finalName"></h1>
+
+        <div id="finalText">
+            You are my 1st love and
+            I will never leave you.
+        </div>
+
+        <p>Always keep this moment in your heart. ❤️</p>
+
+        <button class="yes" onclick="restart()">
+            Replay ↻
+        </button>
+
+    </section>
+
+
+    <div class="footer">
+        From Tazim
+        <br><br>
+        Made by Sawom
+    </div>
+
+</div>
+
+
+<script>
+
+// STEP NAVIGATION
+
+function nextStep(number) {
+
+    document.querySelectorAll(".step")
+        .forEach(step => step.classList.remove("active"));
+
+    document.getElementById("step" + number)
+        .classList.add("active");
+
+}
+
+
+// NAME INPUT
+
+let visitorName = "";
+
+function start() {
+
+    let name = document.getElementById("nameInput")
+        .value.trim();
+
+    if (!name) {
+        alert("Please enter your name ❤️");
+        return;
+    }
+
+    visitorName = name;
+
+    document.getElementById("drawText").innerText =
+        visitorName + ", draw a heart for me ❤️";
+
+    document.getElementById("question1").innerText =
+        visitorName + ", Do you accept me?";
+
+    document.getElementById("question2").innerText =
+        visitorName + ", Are you in love with me?";
+
+    document.getElementById("finalName").innerText =
+        visitorName;
+
+    nextStep(2);
+
+}
+
+
+// DRAW HEART
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+
+function getPosition(e) {
+
+    let rect = canvas.getBoundingClientRect();
+
+    return {
+        x: (e.clientX - rect.left) *
+           canvas.width / rect.width,
+
+        y: (e.clientY - rect.top) *
+           canvas.height / rect.height
+    };
+
+}
+
+canvas.addEventListener("pointerdown", function(e) {
+
+    drawing = true;
+
+    canvas.setPointerCapture(e.pointerId);
+
+    let pos = getPosition(e);
+
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+
+});
+
+canvas.addEventListener("pointermove", function(e) {
+
+    if (!drawing) return;
+
+    let pos = getPosition(e);
+
+    ctx.lineWidth = 9;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#f04480";
+
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+
+});
+
+canvas.addEventListener("pointerup", () => {
+    drawing = false;
+});
+
+canvas.addEventListener("pointercancel", () => {
+    drawing = false;
+});
+
+function clearCanvas() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+}
+
+
+// NO BUTTON ESCAPE
+
+function dodge(button) {
+
+    let x = (Math.random() - 0.5) * 180;
+    let y = (Math.random() - 0.5) * 90;
+
+    button.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+    button.innerText = "No 😜";
+
+}
+
+["no1", "no2"].forEach(id => {
+
+    let btn = document.getElementById(id);
+
+    btn.addEventListener("pointerenter", () => dodge(btn));
+
+    btn.addEventListener("click", function(e) {
+
+        e.preventDefault();
+        dodge(btn);
+
+    });
+
+    btn.addEventListener("touchstart", () => dodge(btn), {
+        passive: true
+    });
+
+});
+
+
+// RESTART
+
+function restart() {
+
+    document.getElementById("nameInput").value = "";
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ["no1", "no2"].forEach(id => {
+
+        let btn = document.getElementById(id);
+
+        btn.style.transform = "";
+        btn.innerText = "No";
+
+    });
+
+    nextStep(1);
+
+}
+
+</script>
+
+</body>
+</html>
