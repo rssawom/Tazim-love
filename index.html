@@ -111,6 +111,7 @@ canvas{
 .options{
  display:flex;
  justify-content:center;
+ align-items:center;
  flex-wrap:wrap;
  gap:10px;
 }
@@ -126,25 +127,6 @@ canvas{
 }
 
 .letter p{color:#49243a}
-
-#noArea{
- position:relative;
- display:inline-flex;
- justify-content:center;
- align-items:center;
- width:150px;
- height:65px;
- overflow:visible;
-}
-
-#noBtn{
- position:absolute;
- white-space:nowrap;
- touch-action:none;
- user-select:none;
- -webkit-user-select:none;
- z-index:5;
-}
 
 #musicBtn{
  position:fixed;
@@ -185,6 +167,31 @@ footer{
  font-size:12px;
  margin-top:25px;
 }
+
+.no-area{
+ position:relative;
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ width:145px;
+ height:65px;
+ overflow:visible;
+}
+
+.no-btn{
+ position:absolute;
+ white-space:nowrap;
+ touch-action:pan-y;
+ user-select:none;
+ -webkit-user-select:none;
+}
+
+.final-heading{
+ font-size:clamp(35px,9vw,55px);
+ color:#ff83b4;
+ line-height:1.3;
+ text-shadow:0 0 25px #ff5c9a55;
+}
 </style>
 </head>
 
@@ -198,6 +205,7 @@ footer{
 
 <button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
 
+<!-- SCREEN 1 -->
 <section class="screen active" id="s1">
  <div class="card">
   <div class="heart">❤️</div>
@@ -209,6 +217,7 @@ footer{
  <footer>Made with love · By Sawom</footer>
 </section>
 
+<!-- SCREEN 2 -->
 <section class="screen" id="s2">
  <div class="card">
   <h1>Hey, you! 💗</h1>
@@ -219,6 +228,7 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 3 -->
 <section class="screen" id="s3">
  <div class="card">
   <div class="heart">💌</div>
@@ -231,10 +241,11 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 4 -->
 <section class="screen" id="s4">
  <div class="card">
   <div class="heart">💖</div>
-  <h1>One little question...</h1>
+  <h1>One Little Question...</h1>
   <p>Do you believe some people enter our lives for a special reason?</p>
   <div class="options">
    <button onclick="go(5)">Yes ❤️</button>
@@ -243,9 +254,10 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 5 -->
 <section class="screen" id="s5">
  <div class="card">
-  <h1>Tell me honestly...</h1>
+  <h1>Tell Me Honestly...</h1>
   <p>Do you enjoy the little moments we share?</p>
   <div class="options">
    <button onclick="go(6)">Yes 💗</button>
@@ -254,10 +266,11 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 6 -->
 <section class="screen" id="s6">
  <div class="card">
   <div class="heart">💕</div>
-  <h1>One more thing...</h1>
+  <h1>One More Thing...</h1>
   <p>Would you like to create more beautiful memories together?</p>
   <div class="options">
    <button onclick="go(7)">Absolutely!</button>
@@ -266,9 +279,10 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 7 -->
 <section class="screen" id="s7">
  <div class="card">
-  <h1>A tiny love quiz 📝</h1>
+  <h1>A Tiny Love Quiz 📝</h1>
   <p>What's more special?</p>
   <div class="options">
    <button onclick="quiz('Little moments')">Little moments</button>
@@ -279,32 +293,30 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 8 -->
 <section class="screen" id="s8">
  <div class="card">
   <div class="heart">🌷</div>
-  <h1>A special choice</h1>
+  <h1>A Special Choice</h1>
   <p>Would you like to give this little story a chance?</p>
-
   <div class="options">
    <button onclick="go(9)">Yes, let's do it ❤️</button>
-
-   <div id="noArea">
-    <button class="secondary" id="noBtn" type="button">
-     No, not now
-    </button>
+   <div class="no-area">
+    <button class="secondary no-btn" id="no1" onclick="go(14)">No, not now</button>
    </div>
   </div>
-
   <p class="small">No pressure. Your feelings matter.</p>
  </div>
 </section>
 
+<!-- SCREEN 9 -->
 <section class="screen" id="s9">
  <div class="card">
   <div class="heart">💌</div>
-  <h1>A letter for you</h1>
+  <h1>A Letter For You</h1>
   <p>There's something I've wanted to say...</p>
-  <button onclick="revealLetter()">Open your letter</button>
+  <button onclick="revealLetter()">Open Your Letter</button>
+
   <div class="letter" id="letter">
    <h2>Dear You,</h2>
    <p>
@@ -318,14 +330,16 @@ footer{
    </p>
    <p>With warm wishes,<br>Tazim</p>
   </div>
+
   <br>
   <button onclick="go(10)">Continue →</button>
  </div>
 </section>
 
+<!-- SCREEN 10 -->
 <section class="screen" id="s10">
  <div class="card">
-  <h1>Our little memory corner 📸</h1>
+  <h1>Our Little Memory Corner 📸</h1>
   <p>Choose a photo to preview here.</p>
   <input type="file" accept="image/*" onchange="showPhoto(event)">
   <img id="photoPreview" hidden>
@@ -334,44 +348,119 @@ footer{
  </div>
 </section>
 
+<!-- SCREEN 11: ACCEPT ME -->
 <section class="screen" id="s11">
  <div class="card">
-  <div class="heart">❤️</div>
-  <h1>My First Love</h1>
-  <p id="finalText">
-   You are my 1st love and I will never leave you.
-  </p>
-  <p>Some stories are worth keeping close.</p>
-  <h2>Forever a beautiful memory. ✨</h2>
-  <p>From Tazim</p>
-  <footer>Made with care by Sawom</footer>
-  <button onclick="restart()">Start Again ↻</button>
+  <div class="heart">💗</div>
+  <h1>One Last Question...</h1>
+  <p>Do you accept me, just the way I am?</p>
+
+  <div class="options">
+   <button onclick="go(12)">Yes, I do ❤️</button>
+   <div class="no-area">
+    <button class="secondary no-btn" id="no2" onclick="go(14)">No</button>
+   </div>
+  </div>
+
+  <p class="small">Your answer is always yours to choose.</p>
  </div>
 </section>
 
+<!-- SCREEN 12: LOVE ME -->
 <section class="screen" id="s12">
  <div class="card">
-  <h1>That's okay. 💗</h1>
-  <p>Your feelings matter, and you never have to say yes just to make someone happy.</p>
-  <p>Thank you for taking a moment to visit this little story.</p>
-  <button onclick="restart()">Back to beginning</button>
+  <div class="heart">💖</div>
+  <h1>Tell Me Honestly...</h1>
+  <p>Do you love me? 🥺</p>
+
+  <div class="options">
+   <button onclick="go(13)">Yes, I Love You ❤️</button>
+   <div class="no-area">
+    <button class="secondary no-btn" id="no3" onclick="go(14)">No</button>
+   </div>
+  </div>
+
+  <p class="small">Whatever you feel, honesty matters.</p>
+ </div>
+</section>
+
+<!-- SCREEN 13: FINAL MESSAGE -->
+<section class="screen" id="s13">
+ <div class="card">
+
+  <div class="heart">❤️</div>
+
+  <h1>My First Love</h1>
+
+  <p>
+   You are my 1st love and I will never leave you.
+  </p>
+
+  <div style="
+   margin:35px 0;
+   padding:25px 10px;
+   border-top:1px solid #75445f;
+   border-bottom:1px solid #75445f;
+  ">
+   <h1 class="final-heading">
+    None Can Love You More Than Me ❤️
+   </h1>
+  </div>
+
+  <h2>From Tazim</h2>
+
+  <footer style="
+   font-size:15px;
+   color:#e5b7ce;
+   margin-top:15px;
+  ">
+   Made by Sawom
+  </footer>
+
+  <button onclick="restart()">Start Again ↻</button>
+
+ </div>
+</section>
+
+<!-- SCREEN 14: OTHER RESPONSE -->
+<section class="screen" id="s14">
+ <div class="card">
+  <div class="heart">💗</div>
+  <h1>That's Okay</h1>
+  <p>Your feelings matter. Thank you for being honest.</p>
+  <button onclick="restart()">Back to Beginning</button>
  </div>
 </section>
 
 <script>
 
+/* SCREEN NAVIGATION */
+
 function go(n){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
  document.getElementById('s'+n).classList.add('active');
  window.scrollTo(0,0);
 }
 
+/* PERSONALIZED NAME */
+
 function welcome(){
  let name=document.getElementById('personName').value.trim();
- if(!name){alert('Please enter your name ❤️');return;}
- document.getElementById('welcomeTitle').innerText='Hello, '+name+'! 💗';
+
+ if(!name){
+  alert('Please enter your name ❤️');
+  return;
+ }
+
+ document.getElementById('welcomeTitle').innerText=
+ 'Hello, '+name+'! 💗';
+
  go(3);
 }
+
+/* MUSIC */
 
 function toggleMusic(){
  const music=document.getElementById('bgMusic');
@@ -381,7 +470,7 @@ function toggleMusic(){
   music.play().then(()=>{
    btn.innerText='⏸ Pause Music';
   }).catch(()=>{
-   alert('Please try again to play music.');
+   alert('Music could not play. Please check music.mp3.');
   });
  }else{
   music.pause();
@@ -389,13 +478,16 @@ function toggleMusic(){
  }
 }
 
+/* HEART DRAWING */
+
 const canvas=document.getElementById('heartCanvas');
 const ctx=canvas.getContext('2d');
 let drawing=false;
 
 function position(e){
  const r=canvas.getBoundingClientRect();
- return {
+
+ return{
   x:(e.clientX-r.left)*canvas.width/r.width,
   y:(e.clientY-r.top)*canvas.height/r.height
  };
@@ -411,6 +503,7 @@ canvas.addEventListener('pointerdown',e=>{
 
 canvas.addEventListener('pointermove',e=>{
  if(!drawing)return;
+
  const p=position(e);
  ctx.lineWidth=4;
  ctx.lineCap='round';
@@ -426,80 +519,102 @@ function clearCanvas(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
 }
 
+/* QUIZ */
+
 function quiz(answer){
  document.getElementById('quizResult').innerText=
  'Lovely choice: '+answer+' 💗';
+
  setTimeout(()=>go(8),1200);
 }
+
+/* LETTER */
 
 function revealLetter(){
  document.getElementById('letter').style.display='block';
 }
 
+/* PHOTO PREVIEW */
+
 function showPhoto(event){
  const file=event.target.files[0];
+
  if(!file)return;
+
  const img=document.getElementById('photoPreview');
  img.src=URL.createObjectURL(file);
  img.hidden=false;
 }
 
+/* PLAYFUL NO BUTTON */
+
+function setupNoButton(id){
+ const btn=document.getElementById(id);
+ const area=btn.parentElement;
+
+ function move(e){
+  if(e)e.preventDefault();
+
+  const x=(Math.random()*2-1)*100;
+  const y=(Math.random()*2-1)*65;
+
+  btn.style.transform=`translate(${x}px,${y}px)`;
+ }
+
+ btn.addEventListener('pointerenter',move);
+ btn.addEventListener('pointerdown',move);
+
+ btn.addEventListener('touchstart',move,{
+  passive:false
+ });
+
+ area.addEventListener('pointerenter',move);
+
+}
+
+/* SET UP ALL THREE NO BUTTONS */
+
+setupNoButton('no1');
+setupNoButton('no2');
+setupNoButton('no3');
+
+/* RESTART */
+
 function restart(){
  clearCanvas();
+
  document.getElementById('letter').style.display='none';
  document.getElementById('photoPreview').hidden=true;
  document.getElementById('personName').value='';
  document.getElementById('quizResult').innerText='';
+
+ document.querySelectorAll('.no-btn').forEach(btn=>{
+  btn.style.transform='translate(0,0)';
+ });
+
  go(1);
 }
-
-/* NO BUTTON: NEVER SELECTABLE */
-
-const noBtn=document.getElementById('noBtn');
-const noArea=document.getElementById('noArea');
-
-function moveNo(e){
- if(e)e.preventDefault();
-
- const maxX=130;
- const maxY=95;
-
- const x=(Math.random()*2-1)*maxX;
- const y=(Math.random()*2-1)*maxY;
-
- noBtn.style.transform=`translate(${x}px,${y}px)`;
-}
-
-noBtn.addEventListener('pointerenter',moveNo);
-noBtn.addEventListener('pointerdown',moveNo);
-noBtn.addEventListener('touchstart',moveNo,{passive:false});
-
-noBtn.addEventListener('click',function(e){
- e.preventDefault();
- e.stopPropagation();
- moveNo(e);
-});
-
-noBtn.addEventListener('contextmenu',function(e){
- e.preventDefault();
- moveNo(e);
-});
-
-noArea.addEventListener('pointerenter',moveNo);
-noArea.addEventListener('touchstart',moveNo,{passive:false});
 
 /* FLOATING HEARTS */
 
 setInterval(()=>{
  const h=document.createElement('span');
+
  h.className='floatHeart';
- h.innerText=['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
+ h.innerText=['❤️','💕','💗','✨'][
+  Math.floor(Math.random()*4)
+ ];
+
  h.style.left=Math.random()*100+'%';
  h.style.fontSize=(14+Math.random()*20)+'px';
+
  document.getElementById('hearts').appendChild(h);
+
  setTimeout(()=>h.remove(),7000);
+
 },650);
 
 </script>
+
 </body>
 </html>
